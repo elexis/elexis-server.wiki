@@ -26,7 +26,10 @@ Note: this FAQ applies to Linux servers. Other systems might behave differently.
 ## Q: What Types of FHIR Resources are supported?
 
 **A:**
-- Patient: (only /Patient?name=xxx supported, name and firstname are matched)
+- Patient: (only /Patient?name=xxx is supported, name and firstname are matched; returns a list of matching Patients)
+
+- Encounter: (/Encounter?patient=id is supported; returns a list of encounters for the given patient.)
+
 - Condition 
 - Organization
 - ProcedureRequest
@@ -35,7 +38,6 @@ Note: this FAQ applies to Linux servers. Other systems might behave differently.
 - Practitioner
 - StructureDefinition
 - Observation
-- Encounter
 - MedicationOrder
 - OperationDefinition
 - Claim
