@@ -49,4 +49,5 @@ Note: this FAQ applies to Linux servers. Other systems might behave differently.
 **A:** ?
 
 ## Q: How do I configure https:// - connections?
- 
+
+## Q: Is there any authentication/authorisation?
