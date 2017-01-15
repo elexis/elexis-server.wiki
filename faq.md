@@ -1,4 +1,6 @@
 
+Note: this FAQ applies to Linux servers. Other systems might behave differently.
+
 ## Q: How do I begin?
   
 **A:** 
@@ -15,8 +17,9 @@
 **A:**
 
 - consult $HOME/elexis-server/logs
-- make sure, your lexis database has a locale-config (`select wert from config where param='locale';
+- make sure, your elexis database has a locale-config (`select wert from config where param='locale';
 `). If this query returns an empty set, find out your machine's locale by typing `locale` in the terminal. Then insert that in the 'config' table, as in: `insert into config (param,wert) values ("locale","de_CH.UTF-8");`
+- make sure, your table names are lowercase and the mysql server is set to ignore case. Instructions [here](https://github.com/rgwch/elexis-ungrad/wiki/tipps)
 
 
  
