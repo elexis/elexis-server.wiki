@@ -27,6 +27,18 @@ Note: this FAQ applies to Linux servers. Other systems might behave differently.
 
 **A:**
 - Patient
+- Condition 
+- Organization
+- ProcedureRequest
+- Coverage
+- CodeSystem
+- Practitioner
+- StructureDefinition
+- Observation
+- Encounter
+- MedicationOrder
+- OperationDefinition
+- Claim
 
 
 ## Q: How do I make sure that the server listens only to my VPN address?
