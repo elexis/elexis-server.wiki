@@ -26,7 +26,7 @@ Note: this FAQ applies to Linux servers. Other systems might behave differently.
 ## Q: What Types of FHIR Resources are supported?
 
 **A:**
-- Patient
+- Patient: (only /Patient?name=xxx supported, name and firstname are matched)
 - Condition 
 - Organization
 - ProcedureRequest
@@ -39,6 +39,7 @@ Note: this FAQ applies to Linux servers. Other systems might behave differently.
 - MedicationOrder
 - OperationDefinition
 - Claim
+
 
 
 ## Q: How do I make sure that the server listens only to my VPN address?
