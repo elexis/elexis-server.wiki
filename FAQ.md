@@ -7,8 +7,8 @@ Note: this FAQ applies to Linux servers. Other systems might behave differently.
 
 - [Download](http://download.elexis.info/elexis-server/products/master/) the server binaries and unzip them in an appropriate directory.
 - create a directory $HOME/elexis-server, copy the [connection settings](https://github.com/elexis/elexis-server/blob/master/bundles/es.core.connector.elexis/rsc/devel/elexis-connection.xml) and the [shiro access definitions](https://github.com/elexis/elexis-server/blob/master/bundles/es.core/shiro.ini) to that directory and edit them according to your needs.
-- cd &lt;server-directory&gt;, then ./linux-start.sh
-- telnet localhost 7234
+- cd &lt;server-directory&gt;, then ./linux-start
+- telnet localhost 7234 (**not** localhost:7234 as the linux-start output says)
 - es_p2 features install info.elexis.server.fhir.rest.core.feature.feature.group
 - Launch a browser and navigate to http://localhost:8380/fhir/Patient?name=&lt;some patient name part&gt;
 
