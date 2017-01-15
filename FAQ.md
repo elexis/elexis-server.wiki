@@ -22,6 +22,13 @@ Note: this FAQ applies to Linux servers. Other systems might behave differently.
 - make sure, your table names are lowercase and the mysql server is set to ignore case. Instructions [here](https://github.com/rgwch/elexis-ungrad/wiki/tipps)
 - Reinstall the fhir core bundle: `es_p2 features uninstall info.elexis.server.fhir.rest.core.feature.feature.group`, then `es_p2 features install info.elexis.server.fhir.rest.core.feature.feature.group`in the elexis-server telnet console.
 
+
+## Q: What Types of FHIR Resources are supported?
+
+**A:**
+- Patient
+
+
 ## Q: How do I make sure that the server listens only to my VPN address?
 
 **A:** ?
