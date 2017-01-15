@@ -42,7 +42,17 @@ Note: this FAQ applies to Linux servers. Other systems might behave differently.
 - OperationDefinition
 - Claim
 
+## Q: Why do I get an "No Access-Control-Allow-Origin Header" error?
 
+**A:** This is a security feature of all modern browsers: A JavaScript App can not load resources from other sites than its own origin (Same Origin Policy). Unfortunately, even a different port on the same server counts as different origin, so our app residing at localhost:9000 can't load data from the elexis-server residing at localhost:8380. 
+
+There are three possibilities to get around this:
+
+1. use JSONP instead of XMLHttpRequest in your app. Thats a bit cumbersome, though.
+
+2. Use the Chrome Browser with the "Allow-Control-Allow-Origin" plugin. (Of course, this is only a development-time-solution, since you can't rely on your customers, using all Chrome and loading all this extension.)
+
+3. Enable CORS (Cross origin resource sharing) at the server side. This is a technique to allow cross origin requests while maintaining security. That's the best solution, but in involves some deep-diving into the server code.
 
 ## Q: How do I make sure that the server listens only to my VPN address?
 
