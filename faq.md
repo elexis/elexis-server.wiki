@@ -12,11 +12,11 @@
 
 ## Q: The server won't start
 
-** A:**
+**A:**
 
 - consult $HOME/elexis-server/logs
 - make sure, your lexis database has a locale-config (`select wert from config where param='locale';
-`)
+`). If this query returns an empty set, find out your machine's locale by typing `locale` in the terminal. Then insert that in the 'config' table, as in: `insert into config (param,wert) values ("locale","de_CH.UTF-8");`
 
 
  
