@@ -15,21 +15,27 @@ ES1.6 requires Elexis 3.6 for correct functionality.
 
 ## Installation via Docker
 
-[Docker](www.docker.com) is a software that allows for the distribution of software in form of containers. This is very much like the containers you know in shipping. Docker is available for all major platforms, we however recommend and document
-the usage on a Linux system. If setting up a linux system with docker is too complicated for you, you might find a viable solution in the [[#Installation on Synology devices]]
-
-
+[Docker](www.docker.com) is a software that allows for the distribution of software in form of containers. This is very much like the containers you know in shipping. Docker is available for all major platforms, we however recommend and documen the usage on a Linux system. If setting up a linux system with docker is too complicated for you, you might find a viable solution in the [[#Installation on Synology devices]]
 
 ### Installation on Synology devices
 
-Synology features a number of network applicances. This documentation is based on a [https://www.synology.com Synology DS916+] with operating system DSM6.1.5.
+Synology features a number of network appliances. This documentation is based on a [Synology DS916+](https://www.synology.com) with operating system DSM6.1.5.
 
-1. Using ''File Station'' generate a directory elexis in your users home directory under ''homes''
-2. Adjust the permissions on this directory, such that the following parts will work 
-3. Install the Docker package via the package center
-4. Start the docker package by clicking it on the main-screen
-5. Download the newest medevit/elexis-server docker image and select the ''latest'' tag. The resulting download will take some time.
-6. * The tab ''Image'' will now contain an image called ''medevit/elexis-server:latest''
+**Prepare the required volume directory**  
+1. Using _File Station_  generate a directory elexis in your users _home directory_ under _homes_
+2. Adjust the permissions on this directory, such that the following parts will work ![Docker target home directory permissions](images/SetDockerVolumeDirPermission.png "Setting the required permissions for the docker volume")
+
+**Setup docker and an elexis-server container**
+1. Install the Docker package via the package center
+2. Start the docker package by clicking it on the main-screen
+3. Download the newest _medevit/elexis-server_ docker image and select the `latest` tag. The resulting download will take some time. ![Download medevit/elexis-server image](images/DockerRegistry.png "Download elexis-server image") 
+4. The tab _Image_ will now contain an image called _medevit/elexis-server:latest_
+5. Select this image, and use the _Launch_ button to create a new container out of the image
+6. Name the new image `elexis-server` and subsequently edit _Advanced Settings_ ![Create Docker Container Start](images/CreateElexisServerContainerStart.png "Create Docker Container Start")
+7. Switch to _Volume_ and add the required volume directory ![Docker volume bind](images/CreateElexisServerContainerVolume.png "Docker container volume bind") 
+8. Switch to _Port Settings_ and add set the local port to static values ![Docker container static port values](images/CreateElexisServerContainerPortSettings.png "Create Docker Container Static Port Settings") 
+9. **If** you want to start this system as a **demo system** go to _Environment_ and add the variable `DEMO_MODE` with value `true`. This will effectively override the current settings and activate the demo system. If you remove this variable later on the system will switch back to its original mode.
+
 
 # Setup 
 
