@@ -11,7 +11,11 @@ ES1.6 requires Elexis 3.6 for correct functionality.
 
 # Installation 
 
+ES is available both as download and as docker image. In development we use several development streams. `master` is always the bleeding edge, which might not be appropriate for you. We recommend you to stick to the highest `1.x` version available mentioned.
+
 ## Installation via Download 
+
+You may download the ES products from [http://download.elexis.info/elexis-server/](http://download.elexis.info/elexis-server/ "download"), where you have to select your required development stream and the `product` directory contained.
 
 ## Installation via Docker
 
@@ -26,16 +30,15 @@ Synology features a number of network appliances. This documentation is based on
 2. Adjust the permissions on this directory, such that the following parts will work ![Docker target home directory permissions](images/SetDockerVolumeDirPermission.png "Setting the required permissions for the docker volume")
 
 **Setup docker and an elexis-server container**
-1. Install the Docker package via the package center
-2. Start the docker package by clicking it on the main-screen
-3. Download the newest _medevit/elexis-server_ docker image and select the `latest` tag. The resulting download will take some time. ![Download medevit/elexis-server image](images/DockerRegistry.png "Download elexis-server image") 
+1. Install the [Docker package](https://www.synology.com/en-global/knowledgebase/DSM/help/Docker/docker_desc "Docker package")  via the package center
+2. Start the docker package by clicking on it in the main-screen
+3. Download the newest _medevit/elexis-server_ [docker image](https://hub.docker.com/r/medevit/elexis-server/ "docker image")  and select the `latest` tag. The resulting download will take some time. ![Download medevit/elexis-server image](images/DockerRegistry.png "Download elexis-server image") 
 4. The tab _Image_ will now contain an image called _medevit/elexis-server:latest_
 5. Select this image, and use the _Launch_ button to create a new container out of the image
 6. Name the new image `elexis-server` and subsequently edit _Advanced Settings_ ![Create Docker Container Start](images/CreateElexisServerContainerStart.png "Create Docker Container Start")
 7. Switch to _Volume_ and add the required volume directory ![Docker volume bind](images/CreateElexisServerContainerVolume.png "Docker container volume bind") 
 8. Switch to _Port Settings_ and add set the local port to static values ![Docker container static port values](images/CreateElexisServerContainerPortSettings.png "Create Docker Container Static Port Settings") 
 9. **If** you want to start this system as a **demo system** go to _Environment_ and add the variable `DEMO_MODE` with value `true`. This will effectively override the current settings and activate the demo system. If you remove this variable later on the system will switch back to its original mode.
-
 
 # Setup 
 
@@ -45,3 +48,7 @@ Synology features a number of network appliances. This documentation is based on
 # Advanced Setup
 
 ## TLS
+
+# TODO
+
+* Really forward 7234 ?
