@@ -37,7 +37,7 @@ Synology features a number of network appliances. This documentation is based on
 5. Select this image, and use the _Launch_ button to create a new container out of the image
 6. Name the new image `elexis-server` and subsequently edit _Advanced Settings_ ![Create Docker Container Start](images/CreateElexisServerContainerStart.png "Create Docker Container Start")
 7. Switch to _Volume_ and add the required volume directory ![Docker volume bind](images/CreateElexisServerContainerVolume.png "Docker container volume bind") 
-8. Switch to _Port Settings_ and add set the local port to static values ![Docker container static port values](images/CreateElexisServerContainerPortSettings.png "Create Docker Container Static Port Settings") 
+8. Switch to _Port Settings_ and set the local port to static values ![Docker container static port values](images/CreateElexisServerContainerPortSettings.png "Create Docker Container Static Port Settings") 
 9. **If** you want to start this system as a **demo system** go to _Environment_ and add the variable `DEMO_MODE` with value `true`. This will effectively override the current settings and activate the demo system. If you remove this variable later on the system will switch back to its original mode.
 
 # Setup 
