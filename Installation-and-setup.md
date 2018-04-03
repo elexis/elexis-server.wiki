@@ -31,7 +31,7 @@ You may download the ES products from [http://download.elexis.info/elexis-server
 ### Plain docker usage
 
 1. Start the docker image in foreground `docker run -p 8380:8380 -p 8480:8480 -p 7234:7234 medevit/elexis-server`
-2. Set the database connection [[#Configuring the database connection]] using a POST call
+2. Set the [database connection](https://github.com/elexis/elexis-server/wiki/Installation-and-setup#configuring-the-database-connection) using a POST call
  
 
 ### Usage on Synology devices
