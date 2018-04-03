@@ -26,7 +26,7 @@ You may download the ES products from [http://download.elexis.info/elexis-server
 
 ## Installation via Docker
 
-[Docker](www.docker.com) is a software that allows for the distribution of software in form of containers. This is very much like the containers you know in shipping. Docker is available for all major platforms, we however recommend and document the usage on a Linux system. If setting up a linux system with docker is too complicated for you, you might find a viable solution in the [[#Usage on Synology devices]]
+[Docker](www.docker.com) is a software that allows for the distribution of software in form of containers. This is very much like the containers you know in shipping. Docker is available for all major platforms, we however recommend and document the usage on a Linux system. If setting up a linux system with docker is too complicated for you, you might find a viable solution using a [synology device](https://github.com/elexis/elexis-server/wiki/Installation-and-setup#usage-on-synology-devices).
 
 ### Plain docker usage
 
