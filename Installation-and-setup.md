@@ -1,6 +1,6 @@
 _**WORK IN PROGRESS - DO NOT REFER TO THIS PAGE - DOCUMENTATION BOUND FOR ES 1.6**_
 
-This document describes the installation and setup of Elexis-Server (ES). Where the setup is completed, on the state that ES is connected to an Elexis database.
+This page describes the installation and setup of Elexis-Server (ES). Where the setup is completed, on the state that ES is connected to an Elexis database.
 
 #  Requirements
 
@@ -30,7 +30,7 @@ You may download the ES products from [http://download.elexis.info/elexis-server
 
 ### Plain docker usage
 
-1. Start the docker image in foreground `docker run -p 8380:8380 -p 8480:8480 -p 7234:7234 medevit/elexis-server`
+1. Start the docker image in foreground `docker run -p 8380:8380 -p 8480:8480 -p 7234:7234 medevit/elexis-server` (add `-e DEMO_MODE='true'` to enable demo mode)
 2. Set the [database connection](https://github.com/elexis/elexis-server/wiki/Installation-and-setup#configuring-the-database-connection) using a POST call
  
 
