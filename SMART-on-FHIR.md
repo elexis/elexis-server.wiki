@@ -31,3 +31,8 @@ In order to use the SMART-on-FHIR api the OAuth2 client has to have the `fhir` s
 # Sample apps
 
 See [elexis-server-apps](https://github.com/elexis/elexis-server-apps) for available apps.
+
+## Remark OAuth2 client registration
+
+Only the administrator user is capable of specifically defining a clientId. If a normal user registers a client, the clientId will be assigned by the server and
+hence has to be replaced in the resp. app for proper authentication.

@@ -30,7 +30,7 @@ You may download the ES products from [http://download.elexis.info/elexis-server
 
 ### Plain docker usage
 
-1. Start the docker image in foreground `docker run -p 8380:8380 -p 8480:8480 -p 7234:7234 medevit/elexis-server` (add `-e DEMO_MODE='true'` to enable demo mode)
+1. Start the docker image in foreground `docker run -e TZ=Europe/Zurich -p 8380:8380 -p 8480:8480 -p 7234:7234 medevit/elexis-server` (add `-e DEMO_MODE='true'` to enable demo mode)
 2. Set the [database connection](https://github.com/elexis/elexis-server/wiki/Installation-and-setup#configuring-the-database-connection) using a POST call
  
 
@@ -81,3 +81,9 @@ After configuring the `elexis-connection.xml` to match your setting, you may pos
  `curl -X POST --header "Content-Type:application/xml;charset=UTF-8" -d @elexis-connection.xml http://localhost:8380/services/elexis/connector/v1/connection`
  
 this call might take a while to return (due to the required services startups). If the connection to the database was successful, the call will answer `db pool initialization success`.
+
+# Remarks
+
+## Demo mode login
+
+The demo database provides two users. The user `Administrator` with password `admin` having administrator rights, and the user `test` with password `test`.
