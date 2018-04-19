@@ -20,25 +20,14 @@ to the respective user.
 
 Please refer to the [Elexis documentation on roles and rights](https://wiki.elexis.info/Ch.elexis.core.ui.feature.feature.group#Benutzer.2C_Rollen_und_Rechte) for resp. details.
 
-## Configuring an OAuth client
+## Configuring an OAuth2 client
 
+An OAuth2 client can be either dynamically registered, or manually added via the `/openid` web interface. 
+
+![OpenID Client Registraiont](images/openIdUserAddClient.png "OpenID User Client Registration") 
+
+In order to use the SMART-on-FHIR api the OAuth2 client has to have the `fhir` scope being set.
 
 # Sample apps
 
 See [elexis-server-apps](https://github.com/elexis/elexis-server-apps) for available apps.
-
-
-## Patient list
-
-
-https://bitbucket.org/hspconsortium/patient-data-manager
-
-1. Clone git location
-2. Add server location to src/launch.html
-3. Get dynamic registration manifest `wget http://localhost:8096/.well-known/smart/manifest.json`
-4. Register app `curl -X POST --header "Content-Type:application/json" -d @manifest.json http://localhost:8380/openid/register`
-5. Overwrite client_id
-6. Add fhir scope to client
-
---> Requires launch / patient selector
-
