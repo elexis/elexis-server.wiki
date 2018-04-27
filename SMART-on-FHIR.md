@@ -3,6 +3,19 @@ _**WORK IN PROGRESS - DO NOT REFER TO THIS PAGE - DOCUMENTATION BOUND FOR ES 1.6
 This page describes the usage of the [SMART on FHIR](http://docs.smarthealthit.org/) stack provided by ES.
 A correctly [set-up](https://github.com/elexis/elexis-server/wiki/Installation-and-setup) ES is required.
 
+<!-- TOC -->
+
+- [Basics](#basics)
+- [Usage](#usage)
+    - [Preparing an Elexis user for web access](#preparing-an-elexis-user-for-web-access)
+    - [Configuring an OAuth2 client](#configuring-an-oauth2-client)
+- [Sample apps](#sample-apps)
+- [Remarks](#remarks)
+    - [OAuth2 client registration](#oauth2-client-registration)
+    - [Demo mode login](#demo-mode-login)
+
+<!-- /TOC -->
+
 # Basics
 
 The SMART-on-FHIR API, available at the `/fhir` location of the server, requires authentication to be accessed.
