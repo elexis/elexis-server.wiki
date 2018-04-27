@@ -6,4 +6,4 @@ Table of Contents
 	- [Installation](Installation-and-setup.md#installation)
 	- [Setup](Installation-and-setup#setup)
 	- [Remarks](Installation-and-setup#remarks)
-- [SMART on FHIR](Smart on FHIR)
+- [SMART on FHIR](SMART-on-FHIR)
