@@ -32,7 +32,23 @@ In order to use the SMART-on-FHIR api the OAuth2 client has to have the `fhir` s
 
 See [elexis-server-apps](https://github.com/elexis/elexis-server-apps) for available apps.
 
-## Remark OAuth2 client registration
+# Remarks 
+
+## OAuth2 client registration
 
 Only the administrator user is capable of specifically defining a clientId. If a normal user registers a client, the clientId will be assigned by the server and
 hence has to be replaced in the resp. app for proper authentication.
+
+## Demo mode login
+
+2-Factor-Authentication is mandatory for remote logins. We currently support [TOTP](https://en.wikipedia.org/wiki/Time-based_One-time_Password_algorithm "Time-based_One-time_Password_algorithm") as a means for the second token. 
+
+The default demo db users token secret is `5JFB6PABMNHTSKFX` for the `Administrator` user 
+
+![TOTP QR Code for Administrator](images/demoDbAdministrator2FAQR.png "TOTP QR Code for Administrator")  
+
+and `67BKANUG7EZAUS4A` for the `test` user. 
+
+![TOTP QR Code for Test user](images/demoDBUserTest2FAQR.png "TOTP QR Code for Test user")  
+
+The QR codes are to be used in applications like _Google Authenticator (for IOS and Android)_ (please search for them).
