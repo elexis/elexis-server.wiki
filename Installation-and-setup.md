@@ -2,7 +2,20 @@ _**WORK IN PROGRESS - DO NOT REFER TO THIS PAGE - DOCUMENTATION BOUND FOR ES 1.6
 
 This page describes the installation and setup of Elexis-Server (ES). Where the setup is completed, on the state that ES is connected to an Elexis database.
 
-[TOC]
+<!-- TOC -->
+
+- [Requirements](#requirements)
+- [Installation](#installation)
+    - [Installation via Download](#installation-via-download)
+    - [Installation via Docker](#installation-via-docker)
+        - [Plain docker usage](#plain-docker-usage)
+        - [Usage on Synology devices](#usage-on-synology-devices)
+- [Setup](#setup)
+    - [Configuring the database connection](#configuring-the-database-connection)
+- [Remarks](#remarks)
+    - [Demo mode login](#demo-mode-login)
+
+<!-- /TOC -->
 
 #  Requirements
 
