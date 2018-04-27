@@ -1,4 +1,3 @@
-
    * [Installation and Setup](Installation-and-setup.md#installation-and-setup)
       * [Requirements](Installation-and-setup.md#requirements)
       * [Installation](Installation-and-setup.md#installation)
@@ -10,7 +9,6 @@
          * [Configuring the database connection](Installation-and-setup.md#configuring-the-database-connection)
       * [Remarks](Installation-and-setup.md#remarks)
          * [Demo mode login](Installation-and-setup.md#demo-mode-login)
-
    * [SMART on FHIR](SMART-on-FHIR.md#smart-on-fhir)
       * [Basics](SMART-on-FHIR.md#basics)
       * [Usage](SMART-on-FHIR.md#usage)
