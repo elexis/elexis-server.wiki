@@ -7,3 +7,7 @@ Table of Contents
 	- [Setup](Installation-and-setup#setup)
 	- [Remarks](Installation-and-setup#remarks)
 - [SMART on FHIR](SMART-on-FHIR)
+	- [Basics](SMART-on-FHIR#basics)
+	- [Usage](SMART-on-FHIR#usage)
+	- [Sample apps](SMART-on-FHIR#sample-apps)
+	- [Remarks](SMART-on-FHIR#remarks)
