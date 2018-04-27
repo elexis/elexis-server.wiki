@@ -1,8 +1,10 @@
+#  Installation and Setup
+
 _**WORK IN PROGRESS - DO NOT REFER TO THIS PAGE - DOCUMENTATION BOUND FOR ES 1.6**_
 
 This page describes the installation and setup of Elexis-Server (ES). Where the setup is completed, on the state that ES is connected to an Elexis database.
 
-#  Requirements
+## Requirements
 
 Elexis-Server (ES) requires an Elexis-Database connection to provide its functionality as currently is not able to set-up an Elexis-Database itself. 
 
@@ -16,25 +18,25 @@ To provide such a database an Elexis installation with the following additional 
 
 ES1.6 requires Elexis 3.6 for correct functionality.
 
-# Installation 
+## Installation 
 
 ES is available both as download and as docker image. In development we use several development streams. `master` is always the bleeding edge, which might not be appropriate for you. We recommend you to stick to the highest `1.x` version available mentioned.
 
-## Installation via Download 
+### Installation via Download 
 
 You may download the ES products from [http://download.elexis.info/elexis-server/](http://download.elexis.info/elexis-server/ "download"), where you have to select your required development stream and the `product` directory contained.
 
-## Installation via Docker
+#### Installation via Docker
 
 [Docker](www.docker.com) is a software that allows for the distribution of software in form of containers. This is very much like the containers you know in shipping. Docker is available for all major platforms, we however recommend and document the usage on a Linux system. If setting up a linux system with docker is too complicated for you, you might find a viable solution using a [synology device](https://github.com/elexis/elexis-server/wiki/Installation-and-setup#usage-on-synology-devices).
 
-### Plain docker usage
+#### Plain docker usage
 
 1. Start the docker image in foreground `docker run -e TZ=Europe/Zurich -p 8380:8380 -p 8480:8480 -p 7234:7234 medevit/elexis-server` (add `-e DEMO_MODE='true'` to enable demo mode)
 2. Set the [database connection](https://github.com/elexis/elexis-server/wiki/Installation-and-setup#configuring-the-database-connection) using a POST call
  
 
-### Usage on Synology devices
+#### Usage on Synology devices
 
 Synology features a number of network appliances. This documentation is based on a [Synology DS916+](https://www.synology.com) with operating system DSM6.1.5.
 
@@ -57,9 +59,9 @@ We have to provide a separate volume to the ES container image, to host the ES h
 
 9. **If** you want to start this system as a **demo system** go to _Environment_ and add the variable `DEMO_MODE` with value `true`. This will effectively override the current settings and activate the demo system. If you remove this variable later on the system will switch back to its original mode.
 
-# Setup 
+## Setup 
 
-## Configuring the database connection
+### Configuring the database connection
 
 If ES was started in demo-mode, the database configuration is already set to the database that was downloaded into the ES home directory during startup.
 
@@ -82,8 +84,8 @@ After configuring the `elexis-connection.xml` to match your setting, you may pos
  
 this call might take a while to return (due to the required services startups). If the connection to the database was successful, the call will answer `db pool initialization success`.
 
-# Remarks
+## Remarks
 
-## Demo mode login
+### Demo mode login
 
 The demo database provides two users. The user `Administrator` with password `admin` having administrator rights, and the user `test` with password `test`.
