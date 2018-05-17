@@ -13,6 +13,7 @@ A correctly [set-up](https://github.com/elexis/elexis-server/wiki/Installation-a
 - [Remarks](#remarks)
     - [OAuth2 client registration](#oauth2-client-registration)
     - [Demo mode login](#demo-mode-login)
+    - [Deactivating the security filter](#deactivating-the-security-filter)
 
 <!-- /TOC -->
 
@@ -65,3 +66,10 @@ and `67BKANUG7EZAUS4A` for the `test` user.
 ![TOTP QR Code for Test user](images/demoDBUserTest2FAQR.png "TOTP QR Code for Test user")  
 
 The QR codes are to be used in applications like _Google Authenticator (for IOS and Android)_ (please search for them).
+
+## Deactivating the security filter
+
+It is possible to de-activate the web security layer altogether. This can be done by providing the `-Ddisable.web.security=true` parameter to ES.
+To use this flag in docker, append ` -e DISABLE_WEB_SECURITY='true'` to the run arguments.
+
+> ⚠️ Enabling this "feature" leaves your system completely open to any access. Perform due diligence enabling it. 
