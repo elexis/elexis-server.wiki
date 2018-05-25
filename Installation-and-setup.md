@@ -48,6 +48,13 @@ You may download the ES products from [http://download.elexis.info/elexis-server
 1. Start the docker image in foreground `docker run -e TZ=Europe/Zurich -p 8380:8380 -p 8480:8480 -p 7234:7234 medevit/elexis-server` (add `-e DEMO_MODE='true'` to enable demo mode)
 2. Set the [database connection](https://github.com/elexis/elexis-server/wiki/Installation-and-setup#configuring-the-database-connection) using a POST call
  
+#### Sharing the Elexis home-directory with the host
+
+Each container you instantiate using Docker is initializing itself from scratch. In order to keep configurations, and provide
+them to subsequent creations of containers, the `elexis` home-directory can be provided by the host system to the container.
+
+To use this, first create a directory, which has the necessary rights to be accessed from within the container, and then include it in docker run using
+`-v /full/path/to/local/directory:/elexis`.
 
 ### Usage on Synology devices
 
@@ -93,7 +100,7 @@ you have to provide a "real" ip address or hostname
 
 After configuring the `elexis-connection.xml` to match your setting, you may post it to the ES using e.g. curl with
 
- `curl -X POST --header "Content-Type:application/xml;charset=UTF-8" -d @elexis-connection.xml http://localhost:8380/services/elexis/connector/v1/connection`
+ `curl -X POST --header "Content-Type:application/xml;charset=UTF-8" -d @elexis-connection.xml http://localhost:8380/services/elexis/connector/connection`
  
 this call might take a while to return (due to the required services startups). If the connection to the database was successful, the call will answer `db pool initialization success`.
 
