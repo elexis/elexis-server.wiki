@@ -1,4 +1,4 @@
-_**WORK IN PROGRESS - DO NOT REFER TO THIS PAGE - DOCUMENTATION BOUND FOR ES 1.6**_
+_**WORK IN PROGRESS - DO NOT REFER TO THIS PAGE - DOCUMENTATION BOUND FOR ES 1.8**_
 
 This page describes the installation and setup of Elexis-Server (ES). Where the setup is completed, on the state that ES is connected to an Elexis database.
 
@@ -29,7 +29,7 @@ To provide such a database an Elexis installation with the following additional 
 * 	LaborTarif
 *	Physioleistung
 
-ES1.6 requires Elexis 3.6 for correct functionality.
+ES1.8 requires Elexis 3.8 for correct functionality.
 
 # Installation 
 
@@ -45,7 +45,7 @@ You may download the ES products from [http://download.elexis.info/elexis-server
 
 ### Plain docker usage
 
-1. Start the docker image in foreground `docker run -e TZ=Europe/Zurich -p 8380:8380 -p 8480:8480 -p 7234:7234 medevit/elexis-server` (add `-e DEMO_MODE='true'` to enable demo mode)
+1. Start the docker image in foreground `docker run -e TZ=Europe/Zurich -p 8380:8380 -p 8480:8480 -p 7234:7234 medevit/elexis-server` (add `-e DEMO_MODE='true'` to enable demo mode and `-h "hostname"` to set a hostname, which is required for proper OpenId behavior)
 2. Set the [database connection](https://github.com/elexis/elexis-server/wiki/Installation-and-setup#configuring-the-database-connection) using a POST call
  
 #### Sharing the Elexis home-directory with the host
@@ -85,7 +85,17 @@ We have to provide a separate volume to the ES container image, to host the ES h
 
 If ES was started in demo-mode, the database configuration is already set to the database that was downloaded into the ES home directory during startup.
 
-If you started ES in non-demo-mode, you have to manually configure the database connection. This can be done by either providing a file `elexis-connection.xml` in the ES home-directory, or by posting it to the Elexis REST API (the first POST call - effectively binding ES to a database, is not security protected).
+If you started ES in non-demo-mode, you have to manually configure the database connection. This can be done by 
+
+* using the web-interface,
+* providing the  `elexis-connection.xml` file, 
+* or posting it to the Elexis REST API.
+
+### Configuration web-interface
+
+Just use your browser and point to the following location <https://localhost:8480/web/elexis-connector/connection>.
+
+### Providing the `elexis-connection.xml` file
 
 The following code snippet shows a sample `elexis-connection.xml` file.
 
@@ -98,14 +108,45 @@ The following code snippet shows a sample `elexis-connection.xml` file.
 > ⚠️ `localhost` as accessible for the host, is not accessible to a docker container. In order to connect to the database system
 you have to provide a "real" ip address or hostname
 
-After configuring the `elexis-connection.xml` to match your setting, you may post it to the ES using e.g. curl with
+In order to make ES use it, you have to leave this file in the ES home-directory.
+
+###
+
+### Elexis Rest API 
+
+The  `elexis-connection.xml` file can be posted to the ES REST api using e.g. curl with
 
  `curl -X POST --header "Content-Type:application/xml;charset=UTF-8" -d @elexis-connection.xml http://localhost:8380/services/elexis/connector/connection`
  
 this call might take a while to return (due to the required services startups). If the connection to the database was successful, the call will answer `db pool initialization success`.
+
+> ⚠️  The first call to this endpoint is allowed without authentication. Subsequent calls, which would effectively re-configure the connection, required administration rights.
+
+# Security
+
+## HTTPS
+
+ES expects elexis-server.keystore at `/elexis/elexis-server/elexis-server.keystore` with password `elexis-server`
 
 # Remarks
 
 ## Demo mode login
 
 The demo database provides two users. The user `Administrator` with password `admin` having administrator rights, and the user `test` with password `test`.
+
+## Connecting to ES (port 7234)
+
+OSGI console
+
+# Commercial services
+
+## Connecting to your ES from the Internet
+
+	docker run -e DEMO_MODE='true' -e TZ=Europe/Zurich -p 8380:8380 -p 8480:8480 -p 7234:7234 --cap-add=NET_ADMIN \
+	-e DISABLE_WEB_SECURITY='true' -v /Users/marco/elexis-server/es-docker-home/:/elexis
+
+### Automated LetsEncrypt (docker image and VPN only)
+
+                                                                                                                                                                                                                                        docker run -h "es.localhost"  -e TZ=Europe/Zurich -e DEMO_MODE='true' -p 8380:8380 -p 8480:8480 -p 7234:7234 medevit/elexis-server:f14501
+
+need to add hostname to docker image `-h hostname`
