@@ -57,7 +57,7 @@ hence has to be replaced in the resp. app for proper authentication.
 
 2-Factor-Authentication is mandatory for remote logins. We currently support [TOTP](https://en.wikipedia.org/wiki/Time-based_One-time_Password_algorithm "Time-based_One-time_Password_algorithm") as a means for the second token. 
 
-The default demo db users token secret is `5JFB6PABMNHTSKFX` for the `Administrator` user 
+The default demo db users token secret for the `Administrator` user (with password `admin`) is `5JFB6PABMNHTSKFX`  
 
 ![TOTP QR Code for Administrator](images/demoDbAdministrator2FAQR.png "TOTP QR Code for Administrator")  
 
