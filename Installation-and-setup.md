@@ -36,11 +36,11 @@ Elexis-Server (ES) requires an Elexis-Database connection to provide its functio
 
 To provide such a database an Elexis installation with the following additional plugins is required:
 
-- Artikelstamm
-- Omnivore
--     Base CH
--     LaborTarif
-- Physioleistung
+* Artikelstamm
+* Omnivore
+* Base CH
+* LaborTarif
+* Physioleistung
 
 ES1.8 requires Elexis 3.8 for correct functionality.
 
