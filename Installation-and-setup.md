@@ -166,7 +166,7 @@ Please contact [MEDELEXIS](www.medelexis.ch "Medelexis") for further information
 - In step 6 of the docker setup
   - Set the container name to the official hostname you configured for your service to be reachable under.
   - Additionally select "Execute container using high privilege"
-  -     It might be necessary to initialize the /dev/net/tun device -see <https://www.reddit.com/r/synology/comments/74te0y howto_deploy_openvpn_on_synology_using_docker/>
+  - It might be necessary to initialize the /dev/net/tun device -see <https://www.reddit.com/r/synology/comments/74te0y howto_deploy_openvpn_on_synology_using_docker/>
 
 > ⚠️ It might be necessary to initialize the `/dev/net/tun` device on the synology, see <https://www.reddit.com/r/synology/comments/74te0y howto_deploy_openvpn_on_synology_using_docker/>
 
