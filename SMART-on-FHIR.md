@@ -1,4 +1,4 @@
-_**WORK IN PROGRESS - DO NOT REFER TO THIS PAGE - DOCUMENTATION BOUND FOR ES 1.6**_
+_**WORK IN PROGRESS - DO NOT REFER TO THIS PAGE - DOCUMENTATION BOUND FOR ES 1.8**_
 
 This page describes the usage of the [SMART on FHIR](http://docs.smarthealthit.org/) stack provided by ES.
 A correctly [set-up](https://github.com/elexis/elexis-server/wiki/Installation-and-setup) ES is required.
