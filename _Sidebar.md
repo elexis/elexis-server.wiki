@@ -12,3 +12,4 @@ Table of Contents
 	- [Usage](SMART-on-FHIR#usage)
 	- [Sample apps](SMART-on-FHIR#sample-apps)
 	- [Remarks](SMART-on-FHIR#remarks)
+- [Resources](Resources)
