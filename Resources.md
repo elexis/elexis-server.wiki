@@ -2,6 +2,15 @@ This is a list of the resources supported by the Elexis server (currently incomp
 
 List of all supported resources: 
 `/fhir/metadata`
+
+# Medication
+This resource is primarily used for the identification and definition of a medication for the purposes of prescribing, dispensing, and administering a medication as well as for making statements about medication use ([FHIR](https://www.hl7.org/fhir/R4/medication.html)).
+## Searching
+### By GTIN
+`/fhir/Medication?http://www.gs1.org/gtin|7680587280021`
+### By Name
+`/fhir/Medication?http://www.elexis.info/medication/name|Dafalgan`
+
 # Patient
 This Resource covers data about patients ([FHIR](https://www.hl7.org/fhir/R4/patient.html)).
 ## Searching
