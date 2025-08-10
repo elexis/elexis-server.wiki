@@ -1,24 +1,23 @@
-# Install on Apple Silicon with Container
 This is an instruction for installing the Elexisserver on AppleSilicon with the Containerframework from Apple.
 
 **Warning:** This installation is insecure and should only used in private network for developing.
 
-## Container
-### Install
+# Container
+## Install
 Load and install the latest package from [github.com/apple/container](https://github.com/apple/container/releases).
 
-### Start
+## Start
 `container system start`
 
-### Create DNS server
+## Create DNS server
 ```
 sudo container system dns create test
 container system dns default set test
 ```
 Then the server can be accessed via `<servername>.test`. The IP address of the container may change with each start.
 
-### Create container
-#### Create container file
+## Create container
+### Create container file
 ```
 mkdir escontainer && cd escontainer
 nano Containerfile
@@ -58,23 +57,23 @@ CMD ["/opt/elexis-server/elexis-server.sh"]
 ```
 The connection data must be provided individually.
 
-### elexis-server.sh
+## elexis-server.sh
 Copy [elexis-server.sh](https://github.com/elexis/elexis-server/blob/master/releng/docker-assets/elexis-server.sh) to the `escontainer` folder.
 
-### Build container image
+## Build container image
 `container build -f Containerfile -t elexisserver`
 
-### Run container
-#### For first time
+## Run container
+### For first time
 `container run --name elexis-server -it elexisserver`
 
-#### Start again
+### Start again
 `container start -i elexis-server`
 
-### FHIR
+## FHIR
 `http://elexis-server.test/fhir/Patient?name=Muster`
 
-### ES OSGI console
+## ES OSGI console
 ```
 nc elexis-server.test 7234
 ```
