@@ -11,6 +11,12 @@ This resource is primarily used for the identification and definition of a medic
 ### By Name
 `/fhir/Medication?http://www.elexis.info/medication/name|Dafalgan`
 
+# MedicationRequest
+An order or request for both supply of the medication and the instructions for administration of the medication to a patient ([FHIR](https://www.hl7.org/fhir/R4/medicationrequest.html)).
+## Searching
+### By patient
+`/fhir/MedicationRequest?patient=J2acd06d70643a76f01111`
+
 # Patient
 This Resource covers data about patients ([FHIR](https://www.hl7.org/fhir/R4/patient.html)).
 ## Searching
