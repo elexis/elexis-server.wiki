@@ -6,7 +6,7 @@ Table of Contents
 	- [Installation](Installation-and-setup#installation)
 	- [Setup](Installation-and-setup#setup)
 	- [Remarks](Installation-and-setup#remarks)
-- [Install on Apple Silicon with Container](Install-on-Apple-Silicon-with-Container)
+- [Installation on Apple Silicon with Container](Installation-on-Apple-Silicon-with-Container)
 - [SMART on FHIR](SMART-on-FHIR)
 	- [Basics](SMART-on-FHIR#basics)
 	- [Usage](SMART-on-FHIR#usage)
